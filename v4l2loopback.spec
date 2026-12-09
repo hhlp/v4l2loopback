@@ -70,8 +70,8 @@ if [ "$1" -eq 0 ]; then
 fi
 
 %check
-# Performs a syntax-only dry run (-n) to ensure your Zsh script has no typos
-zsh -n %{buildroot}%{_bindir}/v4l2loopback
+# Check the installed Bash script for syntax errors.
+bash -n %{buildroot}%{_bindir}/v4l2loopback
 
 # Never fail the RPM transaction because of this informational scriptlet.
 :
