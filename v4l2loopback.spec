@@ -69,6 +69,9 @@ if [ "$1" -eq 0 ]; then
     fi
 fi
 
+%check
+# Performs a syntax-only dry run (-n) to ensure your Zsh script has no typos
+zsh -n %{buildroot}%{_bindir}/v4l2loopback
 
 # Never fail the RPM transaction because of this informational scriptlet.
 :
@@ -98,9 +101,9 @@ fi
 - `reinstall` preserves the existing systemd integration while reusing the uninstall cleanup logic, avoiding unintended service removal during a reinstall operation.
 - `purge` uses DNF without automatic confirmation so the user retains control over the final RPM removal transaction.
 - MOK deletion remains explicitly asynchronous: when certificate deletion is staged with `mokutil`, the manager reports that a manual reboot and confirmation in the blue MOK Manager screen are still required.
-- RPM removal no longer attempts or recommends interactive cleanup from the `%preun` scriptlet; interactive resource cleanup is handled by the manager commands instead.
+- RPM removal no longer attempts or recommends interactive cleanup from the `preun` scriptlet; interactive resource cleanup is handled by the manager commands instead.
 - Direct `dnf remove v4l2loopback-manager` removes only the RPM-managed manager files and intentionally preserves locally-created resources.
-- Fixed the package-removal workflow where `%preun` recommended running `v4l2loopback uninstall` after the DNF removal transaction had already started and `/usr/bin/v4l2loopback` was about to be removed.
+- Fixed the package-removal workflow where `preun` recommended running `v4l2loopback uninstall` after the DNF removal transaction had already started and `/usr/bin/v4l2loopback` was about to be removed.
 - Fixed systemd integration being left behind when explicitly uninstalling resources managed by `v4l2loopback-manager`.
 - Prevented `reinstall` from unintentionally disabling an existing v4l2loopback systemd integration.
 - Prevented `purge` from reporting complete removal when MOK certificate deletion is still pending confirmation during the next reboot.
@@ -158,7 +161,7 @@ fi
 
 * Thu Aug 27 2026 hhlp <louzaoh@gmail.com> - 1.0.1-1
 - Use /usr/bin/v4l2loopback as the canonical Fedora executable path
-- Install the manager with %{_bindir}
+- Install the manager with bindir
 - Update generated systemd integration to use /usr/bin/v4l2loopback
 
 * Thu Aug 27 2026 hhlp <louzaoh@gmail.com> - 1.0.0-1

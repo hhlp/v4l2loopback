@@ -9,9 +9,18 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- push only with tag
+- install perfecto
+- validate .spec with rpmlint
+
 ### Changed
 
+- standardize names, github workflows
+
 ### Fixed
+
+- remove message from rpmlint, mention macros in %changelog
+- CHANGELOG.md
 
 ### Security
 
@@ -22,8 +31,6 @@ and this project follows [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - add to .spec only show the message is leftlover exist
-
-
 
 ---
 
@@ -75,8 +82,6 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - MOK certificate deletion continues to require explicit user confirmation
   and is never completed automatically by the RPM removal process.
 - Reboot after staging MOK certificate deletion remains explicitly manual.
-
-
 
 ---
 
@@ -220,38 +225,6 @@ The RPM provides the management utility but does not distribute a precompiled
 
 The kernel module is built locally from the upstream `v4l2loopback` source for
 the target Fedora kernel.
-
----
-
-## Version History
-
-```text
-v1.0.0
-   │
-   │  Fedora RPM and COPR packaging
-   ▼
-v1.0.1
-   │
-   │  Fedora manager moved to /usr/bin
-   ▼
-v1.0.2
-   │
-   │  Fedora default boot kernel selection
-   ▼
-v1.0.3
-   │
-   │  Documentation, CI and release automation
-   ▼
-v1.0.4
-   │
-   │  Status and MOK enrollment recovery
-   ▼
-v1.0.5
-   │
-   │  Add purge routine
-   ▼
-Unreleased
-```
 
 ---
 

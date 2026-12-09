@@ -1,9 +1,12 @@
+---
 name: GitHub Release
 
-on:
-  push:
-    tags:
-      - "v*.*.*"
+"on":
+  workflow_run:
+    workflows:
+      - "RPM Build"
+    types:
+      - completed
 
 permissions:
   contents: write
@@ -15,20 +18,24 @@ concurrency:
 jobs:
   release:
     name: Publish GitHub Release
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_branch, 'v')
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check out repository
+      - name: Check out validated release commit
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha }}
 
       - name: Validate release tag
         shell: bash
         run: |
           set -Eeuo pipefail
 
-          TAG="${GITHUB_REF_NAME}"
+          TAG="${{ github.event.workflow_run.head_branch }}"
 
           if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
               echo "::error::Invalid release tag: $TAG"
@@ -47,7 +54,8 @@ jobs:
           )"
 
           if [[ "$VERSION" != "$SPEC_VERSION" ]]; then
-              echo "::error::Tag version ($VERSION) does not match SPEC version ($SPEC_VERSION)"
+              echo "::error::Tag version ($VERSION)" \
+                  "does not match SPEC version ($SPEC_VERSION)"
               exit 1
           fi
 

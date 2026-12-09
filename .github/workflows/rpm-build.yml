@@ -1,9 +1,12 @@
+---
 name: RPM Build
 
-on:
+"on":
   push:
     branches:
       - main
+    tags:
+      - "v*.*.*"
     paths:
       - "v4l2loopback.sh"
       - "v4l2loopback.spec"
@@ -47,12 +50,26 @@ jobs:
 
           dnf install -y \
               git \
+              curl \
               rpm-build \
               rpmdevtools \
+              rpmlint \
               tar \
               gzip \
               findutils \
               coreutils
+
+
+      - name: Install Perfecto from EK Apps Repository
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          curl -fsSL https://apps.kaos.st/get -o /tmp/ek-apps-get
+          bash /tmp/ek-apps-get perfecto
+
+          command -v perfecto
+          perfecto --version
 
       - name: Check out repository
         uses: actions/checkout@v7
@@ -66,6 +83,12 @@ jobs:
           git config --global \
               --add safe.directory \
               "${GITHUB_WORKSPACE}"
+
+      - name: Lint SPEC with rpmlint
+        run: |
+          set -Eeuo pipefail
+
+          rpmlint v4l2loopback.spec
 
       - name: Validate SPEC
         run: |
