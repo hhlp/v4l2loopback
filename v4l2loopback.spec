@@ -1,5 +1,5 @@
 Name:           v4l2loopback-manager
-Version:        1.0.6
+Version:        1.0.7
 Release:        1%{?dist}
 Summary:        Secure Boot manager for v4l2loopback on Fedora
 
@@ -89,6 +89,14 @@ bash -n %{buildroot}%{_bindir}/v4l2loopback
 %{_bindir}/v4l2loopback
 
 %changelog
+* Wed Dec 09 2026 hhlp <2659606+hhlp@users.noreply.github.com> - 1.0.7-1
+- push only with tag
+- install perfecto
+- validate .spec with rpmlint
+- standardize names, github workflows
+- remove message from rpmlint, mention macros in %changelog
+- CHANGELOG.md
+
 * Fri Sep 11 2026 hhlp <2659606+hhlp@users.noreply.github.com> - 1.0.6-1
 - add to .spec only show the message is leftlover exist
 

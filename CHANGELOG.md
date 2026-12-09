@@ -9,6 +9,18 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+### Changed
+
+### Fixed
+
+### Security
+
+---
+
+## [1.0.7] - 2026-12-09
+
+### Added
+
 - push only with tag
 - install perfecto
 - validate .spec with rpmlint
@@ -23,6 +35,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 - CHANGELOG.md
 
 ### Security
+
+
 
 ---
 
@@ -228,7 +242,8 @@ the target Fedora kernel.
 
 ---
 
-[Unreleased]: https://github.com/hhlp/v4l2loopback/compare/v1.0.6...HEAD
+[Unreleased]: https://github.com/hhlp/v4l2loopback/compare/v1.0.7...HEAD
+[1.0.7]: https://github.com/hhlp/v4l2loopback/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/hhlp/v4l2loopback/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/hhlp/v4l2loopback/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/hhlp/v4l2loopback/compare/v1.0.3...v1.0.4
